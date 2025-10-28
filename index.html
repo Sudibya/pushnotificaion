@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneSignal Test App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1>OneSignal Web Push Notification Test</h1>
+                <p class="subtitle">Test your web push notifications</p>
+            </div>
+            <a href="admin.html" style="background: white; color: var(--primary-color); padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold;">Admin Panel →</a>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Notification Settings</h2>
+                <div class="status-section">
+                    <p>Notification Status: <span id="notificationStatus" class="status-badge">Checking...</span></p>
+                    <p>User ID: <span id="userId" class="info-text">Not subscribed</span></p>
+                    <p>Push Token: <span id="pushToken" class="info-text">Not available</span></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Actions</h2>
+                <div class="button-group">
+                    <button id="subscribeBtn" class="btn btn-primary">Subscribe to Notifications</button>
+                    <button id="unsubscribeBtn" class="btn btn-secondary">Unsubscribe</button>
+                    <button id="browserTestBtn" class="btn btn-accent" style="background-color: orange;">Test Browser Notification</button>
+                    <button id="sendTestBtn" class="btn btn-accent">Send via OneSignal</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Activity Log</h2>
+                <div id="logContainer" class="log-container">
+                    <p class="log-entry">Ready to test notifications...</p>
+                </div>
+            </div>
+
+            <div class="card info-card">
+                <h2>Setup Instructions</h2>
+                <ol>
+                    <li>Create an account at <a href="https://onesignal.com" target="_blank">OneSignal.com</a></li>
+                    <li>Create a new Web Push app</li>
+                    <li>Get your App ID from the Settings → Keys & IDs</li>
+                    <li>Update the <code>app.js</code> file with your App ID</li>
+                    <li>Serve this application using a web server (HTTPS required for production)</li>
+                    <li>Click "Subscribe to Notifications" to test</li>
+                </ol>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 OneSignal Test App | For testing purposes only</p>
+        </footer>
+    </div>
+
+    <!-- OneSignal SDK -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script src="app.js"></script>
+</body>
+</html>
